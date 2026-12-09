@@ -1,4 +1,25 @@
-<div style="
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChipiCheats — Minecraft Utility Mod</title>
+    <style>
+        /* СБРОС ОТСТУПОВ — убирает белые полосы по краям */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: #05070a;
+        }
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body style="
     background-color: #05070a;
     background-image: 
         radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.12), transparent 55%),
@@ -8,7 +29,6 @@
     min-height: 100vh;
     padding: 0;
     margin: 0;
-    box-sizing: border-box;
     position: relative;
 ">
 
@@ -136,7 +156,6 @@
         display: flex;
         flex-direction: column;
         gap: 2em;
-        box-sizing: border-box;
     ">
 
         <!-- ГЕРОЙ-СЕКЦИЯ -->
@@ -237,47 +256,6 @@
             " onmouseover="this.style.background='#4fd1ff';this.style.color='#05070a';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.color='#4fd1ff';this.style.transform='translateY(0)'">
                 GitHub
             </a>
-        </div>
-
-        <!-- СЧЁТЧИК -->
-        <div style="
-            display: flex;
-            justify-content: center;
-            gap: 1em;
-            flex-wrap: wrap;
-        ">
-            <div style="
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5em;
-                background-color: #0a0f14;
-                border: 1px solid #1b2a36;
-                border-radius: 2em;
-                padding: 0.5em 1.2em;
-                font-family: monospace;
-                font-size: 0.9em;
-                color: #6f8a7f;
-            ">
-                <span style="color: #4fd1ff;">⬇</span>
-                <span style="color: #00ff66; font-weight: bold; font-size: 1.1em;">1 234</span>
-                <span>скачиваний</span>
-            </div>
-            <div style="
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5em;
-                background-color: #0a0f14;
-                border: 1px solid #1b2a36;
-                border-radius: 2em;
-                padding: 0.5em 1.2em;
-                font-family: monospace;
-                font-size: 0.9em;
-                color: #6f8a7f;
-            ">
-                <span style="color: #ff3b3b;">♥</span>
-                <span style="color: #00ff66; font-weight: bold; font-size: 1.1em;">128</span>
-                <span>звёзд</span>
-            </div>
         </div>
 
         <!-- СКРИНШОТЫ -->
@@ -539,7 +517,6 @@
                     <div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Сборка / Ребрендинг</div>
                 </div>
 
-                <!-- ИЗМЕНЕНО: кликабельный ник на оф. гитхаб -->
                 <div style="
                     background-color: #0a0f14;
                     border: 1px solid #4fd1ff;
@@ -644,59 +621,4 @@
                     color: #c8facc;
                     text-decoration: none;
                     transition: all 0.2s;
-                " onmouseover="this.style.borderColor='#4fd1ff';this.style.color='#4fd1ff'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'">
-                    <span style="font-size: 1.3em;">📖</span>
-                    <span>Документация</span>
-                </a>
-                <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/issues" target="_blank" style="
-                    display: flex;
-                    align-items: center;
-                    gap: 0.6em;
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 0.9em 1em;
-                    color: #c8facc;
-                    text-decoration: none;
-                    transition: all 0.2s;
-                " onmouseover="this.style.borderColor='#ff3b3b';this.style.color='#ff3b3b'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'">
-                    <span style="font-size: 1.3em;">🐛</span>
-                    <span>Сообщить о баге</span>
-                </a>
-                <a href="https://www.youtube.com/playlist?list=PLG9SPA0O8HLSyHpxp-Y66ktVIAjQwWWk_" target="_blank" style="
-                    display: flex;
-                    align-items: center;
-                    gap: 0.6em;
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 0.9em 1em;
-                    color: #c8facc;
-                    text-decoration: none;
-                    transition: all 0.2s;
-                " onmouseover="this.style.borderColor='#ffb000';this.style.color='#ffb000'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'">
-                    <span style="font-size: 1.3em;">🎥</span>
-                    <span>YouTube гайды</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- ПОДВАЛ -->
-        <footer style="
-            text-align: center;
-            padding: 2em 0 1em;
-            border-top: 1px solid #1b2a36;
-            color: #4a5f57;
-            font-size: 0.8em;
-            margin-top: 1em;
-        ">
-            <p style="margin: 0 0 0.5em 0;">
-                Сделано с <span style="color: #ff3b3b;">♥</span> для сообщества Chipi &bull; 2026
-            </p>
-            <p style="margin: 0; font-family: monospace; font-size: 0.9em;">
-                Based on <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">CheatUtils</a> by Zergatul &bull; GPL-3.0
-            </p>
-        </footer>
-
-    </div>
-</div>
+                " onmouseover="this.style.borderColor='#4fd1ff';this.style.color='#4fd1ff'" onmouseout="this.style.borderColor='#1b2a36';this.style
