@@ -5,382 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ChipiCheats — Minecraft Utility Mod</title>
     <style>
-        /* СБРОС ОТСТУПОВ — убирает белые полосы по краям */
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-color: #05070a;
-        }
-        * {
-            box-sizing: border-box;
-        }
+        html, body { margin: 0; padding: 0; width: 100%; min-height: 100vh; overflow-x: hidden; background-color: #05070a; }
+        * { box-sizing: border-box; }
     </style>
 </head>
-<body style="
-    background-color: #05070a;
-    background-image: 
-        radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.12), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(79, 209, 255, 0.08), transparent 50%);
-    color: #c8facc;
-    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
-    min-height: 100vh;
-    padding: 0;
-    margin: 0;
-    position: relative;
-">
+<body style="background-color: #05070a; background-image: radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.12), transparent 55%), radial-gradient(circle at 50% 100%, rgba(79, 209, 255, 0.08), transparent 50%); color: #c8facc; font-family: 'Comic Sans MS', 'Comic Sans', cursive; min-height: 100vh; padding: 0; margin: 0; position: relative;">
 
-    <!-- ===================== ВЕРХНЯЯ ПАНЕЛЬ ===================== -->
-    <nav style="
-        background-color: rgba(10, 15, 20, 0.92);
-        border-bottom: 1px solid #1b2a36;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        box-shadow: 0 1px 0 rgba(0, 255, 102, 0.08), 0 4px 24px rgba(0, 0, 0, 0.5);
-    ">
-        <div style="
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1.5em;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-            gap: 1em;
-        ">
-            <!-- Логотип -->
-            <a href="#" style="
-                font-family: 'New Amsterdam', 'Comic Sans MS', cursive;
-                font-size: 1.4em;
-                color: #00ff66;
-                text-decoration: none;
-                letter-spacing: 0.05em;
-                white-space: nowrap;
-                text-shadow: 0 0 6px rgba(0, 255, 102, 0.5);
-            ">
-                <span style="color:#4a5f57;">[</span>
-                Chipi<span style="color:#4fd1ff;">Cheats</span>
-                <span style="color:#4a5f57;">]</span>
+    <nav style="background-color: rgba(10, 15, 20, 0.92); border-bottom: 1px solid #1b2a36; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 0 rgba(0, 255, 102, 0.08), 0 4px 24px rgba(0, 0, 0, 0.5);">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5em; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1em;">
+            <a href="#" style="font-family: 'New Amsterdam', 'Comic Sans MS', cursive; font-size: 1.4em; color: #00ff66; text-decoration: none; letter-spacing: 0.05em; white-space: nowrap; text-shadow: 0 0 6px rgba(0, 255, 102, 0.5);">
+                <span style="color:#4a5f57;">[</span> Chipi<span style="color:#4fd1ff;">Cheats</span> <span style="color:#4a5f57;">]</span>
             </a>
-
-            <!-- Меню -->
-            <ul style="
-                list-style: none;
-                display: flex;
-                align-items: center;
-                gap: 0.3em;
-                margin: 0;
-                padding: 0;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-            ">
-                <li><a href="#" style="
-                    display: inline-block;
-                    color: #c8facc;
-                    text-decoration: none;
-                    font-size: 0.95em;
-                    padding: 0.5em 0.9em;
-                    border-radius: 0.4em;
-                    border: 1px solid transparent;
-                    transition: all 0.2s;
-                " onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Главная</a></li>
-                <li><a href="#versions" style="
-                    display: inline-block;
-                    color: #c8facc;
-                    text-decoration: none;
-                    font-size: 0.95em;
-                    padding: 0.5em 0.9em;
-                    border-radius: 0.4em;
-                    border: 1px solid transparent;
-                    transition: all 0.2s;
-                " onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Версии</a></li>
-                <li><a href="#screenshots" style="
-                    display: inline-block;
-                    color: #c8facc;
-                    text-decoration: none;
-                    font-size: 0.95em;
-                    padding: 0.5em 0.9em;
-                    border-radius: 0.4em;
-                    border: 1px solid transparent;
-                    transition: all 0.2s;
-                " onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Скриншоты</a></li>
-                <li><a href="#credits" style="
-                    display: inline-block;
-                    color: #c8facc;
-                    text-decoration: none;
-                    font-size: 0.95em;
-                    padding: 0.5em 0.9em;
-                    border-radius: 0.4em;
-                    border: 1px solid transparent;
-                    transition: all 0.2s;
-                " onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Кредиты</a></li>
-                <li><a href="#links" style="
-                    display: inline-block;
-                    color: #c8facc;
-                    text-decoration: none;
-                    font-size: 0.95em;
-                    padding: 0.5em 0.9em;
-                    border-radius: 0.4em;
-                    border: 1px solid transparent;
-                    transition: all 0.2s;
-                " onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Ссылки</a></li>
-                <li>
-                    <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" target="_blank" style="
-                        display: inline-block;
-                        background-color: #00ff66;
-                        color: #05070a;
-                        text-decoration: none;
-                        font-size: 0.9em;
-                        font-weight: bold;
-                        padding: 0.5em 1em;
-                        border-radius: 0.4em;
-                        margin-left: 0.4em;
-                        box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
-                        transition: all 0.2s;
-                    " onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 0 20px rgba(0, 255, 102, 0.7)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 0 12px rgba(0, 255, 102, 0.4)'">⬇ Скачать</a>
-                </li>
+            <ul style="list-style: none; display: flex; align-items: center; gap: 0.3em; margin: 0; padding: 0; flex-wrap: wrap; justify-content: flex-end;">
+                <li><a href="#" style="display: inline-block; color: #c8facc; text-decoration: none; font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em; border: 1px solid transparent; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Главная</a></li>
+                <li><a href="#versions" style="display: inline-block; color: #c8facc; text-decoration: none; font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em; border: 1px solid transparent; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Версии</a></li>
+                <li><a href="#screenshots" style="display: inline-block; color: #c8facc; text-decoration: none; font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em; border: 1px solid transparent; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Скриншоты</a></li>
+                <li><a href="#credits" style="display: inline-block; color: #c8facc; text-decoration: none; font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em; border: 1px solid transparent; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Кредиты</a></li>
+                <li><a href="#links" style="display: inline-block; color: #c8facc; text-decoration: none; font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em; border: 1px solid transparent; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#1b2a36';this.style.background='#111a22'" onmouseout="this.style.color='#c8facc';this.style.borderColor='transparent';this.style.background='transparent'">Ссылки</a></li>
+                <li><a href="https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" target="_blank" style="display: inline-block; background-color: #00ff66; color: #05070a; text-decoration: none; font-size: 0.9em; font-weight: bold; padding: 0.5em 1em; border-radius: 0.4em; margin-left: 0.4em; box-shadow: 0 0 12px rgba(0, 255, 102, 0.4); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 0 20px rgba(0, 255, 102, 0.7)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 0 12px rgba(0, 255, 102, 0.4)'">⬇ Скачать</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- ===================== ОСНОВНОЙ КОНТЕНТ ===================== -->
-    <div style="
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 2.5em 1.5em;
-        display: flex;
-        flex-direction: column;
-        gap: 2em;
-    ">
-
-        <!-- ГЕРОЙ-СЕКЦИЯ -->
+    <div style="max-width: 900px; margin: 0 auto; padding: 2.5em 1.5em; display: flex; flex-direction: column; gap: 2em;">
         <header style="text-align: center; padding: 1em 0;">
-            <h1 style="
-                font-family: 'New Amsterdam', 'Comic Sans MS', cursive;
-                font-size: clamp(2.5em, 7vw, 4em);
-                margin: 0;
-                color: #00ff66;
-                text-shadow: 
-                    0 0 8px rgba(0, 255, 102, 0.8),
-                    0 0 24px rgba(0, 255, 102, 0.4);
-                letter-spacing: 0.05em;
-                line-height: 1.1;
-            ">
-                ChipiCheats
-            </h1>
-            <p style="
-                color: #6f8a7f;
-                font-family: monospace;
-                font-size: 0.9em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin-top: 0.8em;
-            ">
-                Minecraft Utility Mod &bull; v3.15.9
-            </p>
-
-            <p style="
-                color: #c8facc;
-                font-size: 1em;
-                max-width: 640px;
-                margin: 1.5em auto 0;
-                line-height: 1.6;
-                opacity: 0.9;
-            ">
-                <strong style="color:#00ff66;">ChipiCheats</strong> — это кастомная сборка, 
-                созданная на базе открытого исходного кода 
-                <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">
-                    CheatUtils
-                </a>.
-                Включает в себя <b style="color:#4fd1ff;">ESP</b>, 
-                <b style="color:#4fd1ff;">Automation</b>, 
-                <b style="color:#4fd1ff;">Hacks</b>, 
-                <b style="color:#4fd1ff;">Visuals</b> и 
-                <b style="color:#4fd1ff;">Scripting</b>. Работает на Fabric.
-            </p>
-
-            <div style="
-                display: inline-block;
-                margin-top: 1em;
-                background-color: rgba(0, 255, 102, 0.08);
-                border: 1px solid rgba(0, 255, 102, 0.3);
-                border-radius: 2em;
-                padding: 0.4em 1em;
-                font-family: monospace;
-                font-size: 0.8em;
-                color: #6f8a7f;
-            ">
-                <span style="color:#00ff66;">●</span> Powered by CheatUtils (GPL-3.0)
-            </div>
+            <h1 style="font-family: 'New Amsterdam', 'Comic Sans MS', cursive; font-size: clamp(2.5em, 7vw, 4em); margin: 0; color: #00ff66; text-shadow: 0 0 8px rgba(0, 255, 102, 0.8), 0 0 24px rgba(0, 255, 102, 0.4); letter-spacing: 0.05em; line-height: 1.1;">ChipiCheats</h1>
+            <p style="color: #6f8a7f; font-family: monospace; font-size: 0.9em; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.8em;">Minecraft Utility Mod &bull; v3.15.9</p>
+            <p style="color: #c8facc; font-size: 1em; max-width: 640px; margin: 1.5em auto 0; line-height: 1.6; opacity: 0.9;"><strong style="color:#00ff66;">ChipiCheats</strong> — это кастомная сборка, созданная на базе открытого исходного кода <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">CheatUtils</a>. Включает в себя <b style="color:#4fd1ff;">ESP</b>, <b style="color:#4fd1ff;">Automation</b>, <b style="color:#4fd1ff;">Hacks</b>, <b style="color:#4fd1ff;">Visuals</b> и <b style="color:#4fd1ff;">Scripting</b>. Работает на Fabric.</p>
+            <div style="display: inline-block; margin-top: 1em; background-color: rgba(0, 255, 102, 0.08); border: 1px solid rgba(0, 255, 102, 0.3); border-radius: 2em; padding: 0.4em 1em; font-family: monospace; font-size: 0.8em; color: #6f8a7f;"><span style="color:#00ff66;">●</span> Powered by CheatUtils (GPL-3.0)</div>
         </header>
 
-        <!-- КНОПКИ ДЕЙСТВИЙ -->
         <div style="display: flex; gap: 1em; justify-content: center; flex-wrap: wrap;">
-            <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" target="_blank" style="
-                display: inline-flex;
-                flex-direction: column;
-                align-items: center;
-                background-color: transparent;
-                border: 2px solid #00ff66;
-                color: #00ff66;
-                border-radius: 0.6em;
-                padding: 0.8em 2.2em;
-                font-family: inherit;
-                font-size: 1.2em;
-                font-weight: bold;
-                text-decoration: none;
-                box-shadow: 0 0 12px rgba(0, 255, 102, 0.2), inset 0 0 12px rgba(0, 255, 102, 0.1);
-                transition: all 0.25s;
-            " onmouseover="this.style.background='#00ff66';this.style.color='#05070a';this.style.boxShadow='0 0 24px rgba(0,255,102,0.6)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.color='#00ff66';this.style.boxShadow='0 0 12px rgba(0,255,102,0.2), inset 0 0 12px rgba(0,255,102,0.1)';this.style.transform='translateY(0)'">
-                ⬇ Скачать
-                <span style="font-family: monospace; font-size: 0.55em; font-weight: normal; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7;">.jar &bull; 12 MB</span>
-            </a>
-            <a href="https://github.com/chipichipichapa19283-art/ChipiUtils" target="_blank" style="
-                display: inline-flex;
-                align-items: center;
-                background-color: transparent;
-                border: 2px solid #4fd1ff;
-                color: #4fd1ff;
-                border-radius: 0.6em;
-                padding: 0.8em 2.2em;
-                font-family: inherit;
-                font-size: 1.2em;
-                font-weight: bold;
-                text-decoration: none;
-                transition: all 0.25s;
-            " onmouseover="this.style.background='#4fd1ff';this.style.color='#05070a';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.color='#4fd1ff';this.style.transform='translateY(0)'">
-                GitHub
-            </a>
+            <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" target="_blank" style="display: inline-flex; flex-direction: column; align-items: center; background-color: transparent; border: 2px solid #00ff66; color: #00ff66; border-radius: 0.6em; padding: 0.8em 2.2em; font-family: inherit; font-size: 1.2em; font-weight: bold; text-decoration: none; box-shadow: 0 0 12px rgba(0, 255, 102, 0.2), inset 0 0 12px rgba(0, 255, 102, 0.1); transition: all 0.25s;" onmouseover="this.style.background='#00ff66';this.style.color='#05070a';this.style.boxShadow='0 0 24px rgba(0,255,102,0.6)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.color='#00ff66';this.style.boxShadow='0 0 12px rgba(0,255,102,0.2), inset 0 0 12px rgba(0,255,102,0.1)';this.style.transform='translateY(0)'">⬇ Скачать<span style="font-family: monospace; font-size: 0.55em; font-weight: normal; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7;">.jar &bull; 12 MB</span></a>
+            <a href="https://github.com/chipichipichapa19283-art/ChipiUtils" target="_blank" style="display: inline-flex; align-items: center; background-color: transparent; border: 2px solid #4fd1ff; color: #4fd1ff; border-radius: 0.6em; padding: 0.8em 2.2em; font-family: inherit; font-size: 1.2em; font-weight: bold; text-decoration: none; transition: all 0.25s;" onmouseover="this.style.background='#4fd1ff';this.style.color='#05070a';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.color='#4fd1ff';this.style.transform='translateY(0)'">GitHub</a>
         </div>
 
-        <!-- СКРИНШОТЫ -->
         <section id="screenshots" style="width: 100%;">
-            <h2 style="
-                color: #00ff66;
-                font-family: monospace;
-                font-size: 0.85em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin: 0 0 1em 0;
-                border-left: 3px solid #00ff66;
-                padding-left: 0.8em;
-            ">▸ Скриншоты</h2>
-            <div style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 1em;
-            ">
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    aspect-ratio: 16/9;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #4a5f57;
-                    font-family: monospace;
-                    font-size: 0.9em;
-                    background-image: linear-gradient(135deg, rgba(0,255,102,0.03), transparent);
-                ">Меню модулей</div>
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    aspect-ratio: 16/9;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #4a5f57;
-                    font-family: monospace;
-                    font-size: 0.9em;
-                ">ESP и трейсеры</div>
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    aspect-ratio: 16/9;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #4a5f57;
-                    font-family: monospace;
-                    font-size: 0.9em;
-                ">Kill Aura</div>
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    aspect-ratio: 16/9;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #4a5f57;
-                    font-family: monospace;
-                    font-size: 0.9em;
-                ">Script Editor</div>
+            <h2 style="color: #00ff66; font-family: monospace; font-size: 0.85em; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0; border-left: 3px solid #00ff66; padding-left: 0.8em;">▸ Скриншоты</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1em;">
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: #4a5f57; font-family: monospace; font-size: 0.9em; background-image: linear-gradient(135deg, rgba(0,255,102,0.03), transparent);">Меню модулей</div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: #4a5f57; font-family: monospace; font-size: 0.9em;">ESP и трейсеры</div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: #4a5f57; font-family: monospace; font-size: 0.9em;">Kill Aura</div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: #4a5f57; font-family: monospace; font-size: 0.9em;">Script Editor</div>
             </div>
         </section>
 
-        <!-- ТРЕБОВАНИЯ -->
         <section style="width: 100%;">
-            <h2 style="
-                color: #00ff66;
-                font-family: monospace;
-                font-size: 0.85em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin: 0 0 1em 0;
-                border-left: 3px solid #00ff66;
-                padding-left: 0.8em;
-            ">▸ Требования</h2>
+            <h2 style="color: #00ff66; font-family: monospace; font-size: 0.85em; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0; border-left: 3px solid #00ff66; padding-left: 0.8em;">▸ Требования</h2>
             <div style="display: flex; gap: 0.6em; flex-wrap: wrap;">
-                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;">
-                    <span style="color: #00ff66;">✓</span> Minecraft 1.21.11
-                </div>
-                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;">
-                    <span style="color: #00ff66;">✓</span> Fabric 0.20.1+
-                </div>
-                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;">
-                    <span style="color: #00ff66;">✓</span> Java 21
-                </div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;"><span style="color: #00ff66;">✓</span> Minecraft 1.21.11</div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;"><span style="color: #00ff66;">✓</span> Fabric 0.20.1+</div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; padding: 0.5em 1em; border-radius: 2em; font-size: 0.85em;"><span style="color: #00ff66;">✓</span> Java 21</div>
             </div>
         </section>
 
-        <!-- ВЕРСИИ -->
         <section id="versions" style="width: 100%;">
-            <h2 style="
-                color: #00ff66;
-                font-family: monospace;
-                font-size: 0.85em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin: 0 0 1em 0;
-                border-left: 3px solid #00ff66;
-                padding-left: 0.8em;
-            ">▸ История версий</h2>
-            <p style="color:#6f8a7f; font-size:0.8em; font-family:monospace; margin:-0.5em 0 1em 0;">
-                Версии соответствуют upstream-релизам CheatUtils
-            </p>
+            <h2 style="color: #00ff66; font-family: monospace; font-size: 0.85em; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0; border-left: 3px solid #00ff66; padding-left: 0.8em;">▸ История версий</h2>
+            <p style="color:#6f8a7f; font-size:0.8em; font-family:monospace; margin:-0.5em 0 1em 0;">Версии соответствуют upstream-релизам CheatUtils</p>
             <div style="display: flex; flex-direction: column; gap: 0.8em;">
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #00ff66;
-                    border-radius: 0.6em;
-                    padding: 1em 1.2em;
-                    box-shadow: 0 0 16px rgba(0, 255, 102, 0.1);
-                ">
+                <div style="background-color: #0a0f14; border: 1px solid #00ff66; border-radius: 0.6em; padding: 1em 1.2em; box-shadow: 0 0 16px rgba(0, 255, 102, 0.1);">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em;">
-                        <div style="display: flex; align-items: center; gap: 0.6em;">
-                            <strong style="color: #00ff66; font-family: monospace; font-size: 1.1em;">3.15.9</strong>
-                            <span style="background: #00ff66; color: #05070a; padding: 0.1em 0.5em; border-radius: 1em; font-size: 0.65em; font-family: monospace; text-transform: uppercase; font-weight: bold;">latest</span>
-                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.6em;"><strong style="color: #00ff66; font-family: monospace; font-size: 1.1em;">3.15.9</strong><span style="background: #00ff66; color: #05070a; padding: 0.1em 0.5em; border-radius: 1em; font-size: 0.65em; font-family: monospace; text-transform: uppercase; font-weight: bold;">latest</span></div>
                         <span style="color: #6f8a7f; font-family: monospace; font-size: 0.8em;">08.12.2026</span>
                     </div>
                     <ul style="margin: 0.6em 0 0 1.2em; padding: 0; color: #c8facc; line-height: 1.5; font-size: 0.9em;">
@@ -389,236 +74,53 @@
                         <li>Исправлен баг с <b style="color:#4fd1ff;">FreeCam</b> при выходе из мира</li>
                     </ul>
                 </div>
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 1em 1.2em;
-                ">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em;">
-                        <strong style="color: #c8facc; font-family: monospace; font-size: 1.1em;">3.15.8</strong>
-                        <span style="color: #6f8a7f; font-family: monospace; font-size: 0.8em;">01.12.2026</span>
-                    </div>
-                    <ul style="margin: 0.6em 0 0 1.2em; padding: 0; color: #c8facc; line-height: 1.5; font-size: 0.9em;">
-                        <li>Добавлен <b style="color:#4fd1ff;">Light Level</b> с отображением спавна</li>
-                        <li>Оптимизирован рендер ESP (+30% FPS)</li>
-                    </ul>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 1em 1.2em;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em;"><strong style="color: #c8facc; font-family: monospace; font-size: 1.1em;">3.15.8</strong><span style="color: #6f8a7f; font-family: monospace; font-size: 0.8em;">01.12.2026</span></div>
+                    <ul style="margin: 0.6em 0 0 1.2em; padding: 0; color: #c8facc; line-height: 1.5; font-size: 0.9em;"><li>Добавлен <b style="color:#4fd1ff;">Light Level</b> с отображением спавна</li><li>Оптимизирован рендер ESP (+30% FPS)</li></ul>
                 </div>
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 1em 1.2em;
-                ">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em;">
-                        <strong style="color: #c8facc; font-family: monospace; font-size: 1.1em;">3.15.7</strong>
-                        <span style="color: #6f8a7f; font-family: monospace; font-size: 0.8em;">24.11.2026</span>
-                    </div>
-                    <ul style="margin: 0.6em 0 0 1.2em; padding: 0; color: #c8facc; line-height: 1.5; font-size: 0.9em;">
-                        <li>Новый <b style="color:#4fd1ff;">Auto Bucket</b>: mlg-water при падении</li>
-                        <li>Исправлен вылет при <b style="color:#4fd1ff;">Elytra Fly</b></li>
-                    </ul>
-                </div>
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 1em 1.2em;
-                ">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em;">
-                        <strong style="color: #c8facc; font-family: monospace; font-size: 1.1em;">3.15.6</strong>
-                        <span style="color: #6f8a7f; font-family: monospace; font-size: 0.8em;">17.11.2026</span>
-                    </div>
-                    <ul style="margin: 0.6em 0 0 1.2em; padding: 0; color: #c8facc; line-height: 1.5; font-size: 0.9em;">
-                        <li>Добавлен <b style="color:#4fd1ff;">Entity Owner</b></li>
-                        <li>Улучшен <b style="color:#4fd1ff;">Script Editor</b></li>
-                    </ul>
-                </div>
-
             </div>
         </section>
 
-        <!-- QR + КОПИРОВАТЬ -->
-        <section style="
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1em;
-        ">
-            <div style="
-                background-color: #0a0f14;
-                border: 1px dashed #1b2a36;
-                border-radius: 0.6em;
-                padding: 1.2em;
-                text-align: center;
-            ">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" 
-                     alt="QR Code" 
-                     style="display: block; width: 120px; height: 120px; margin: 0 auto; image-rendering: pixelated; border-radius: 4px;">
-                <p style="color: #6f8a7f; font-size: 0.75em; margin: 0.8em 0 0 0; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em;">
-                    Отсканируй
-                </p>
+        <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+            <div style="background-color: #0a0f14; border: 1px dashed #1b2a36; border-radius: 0.6em; padding: 1.2em; text-align: center;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" alt="QR Code" style="display: block; width: 120px; height: 120px; margin: 0 auto; image-rendering: pixelated; border-radius: 4px;">
+                <p style="color: #6f8a7f; font-size: 0.75em; margin: 0.8em 0 0 0; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em;">Отсканируй</p>
             </div>
-            <div style="
-                background-color: #0a0f14;
-                border: 1px dashed #1b2a36;
-                border-radius: 0.6em;
-                padding: 1.2em;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                gap: 0.6em;
-            ">
-                <p style="color: #6f8a7f; font-size: 0.75em; margin: 0; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em;">
-                    Быстрые ссылки
-                </p>
-                <button onclick="navigator.clipboard.writeText('https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar');this.textContent='✓ Скопировано!';setTimeout(()=>this.textContent='🔗 Скопировать ссылку',2000);" style="
-                    background-color: transparent;
-                    border: 1px solid #4fd1ff;
-                    color: #4fd1ff;
-                    border-radius: 0.4em;
-                    padding: 0.6em 1em;
-                    font-family: inherit;
-                    font-size: 0.9em;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                " onmouseover="this.style.background='rgba(79,209,255,0.1)'" onmouseout="this.style.background='transparent'">🔗 Скопировать ссылку</button>
+            <div style="background-color: #0a0f14; border: 1px dashed #1b2a36; border-radius: 0.6em; padding: 1.2em; display: flex; flex-direction: column; justify-content: center; gap: 0.6em;">
+                <p style="color: #6f8a7f; font-size: 0.75em; margin: 0; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em;">Быстрые ссылки</p>
+                <button onclick="navigator.clipboard.writeText('https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar');this.textContent='✓ Скопировано!';setTimeout(()=>this.textContent='🔗 Скопировать ссылку',2000);" style="background-color: transparent; border: 1px solid #4fd1ff; color: #4fd1ff; border-radius: 0.4em; padding: 0.6em 1em; font-family: inherit; font-size: 0.9em; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(79,209,255,0.1)'" onmouseout="this.style.background='transparent'">🔗 Скопировать ссылку</button>
             </div>
         </section>
 
-        <!-- КРЕДИТЫ -->
         <section id="credits" style="width: 100%;">
-            <h2 style="
-                color: #00ff66;
-                font-family: monospace;
-                font-size: 0.85em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin: 0 0 1em 0;
-                border-left: 3px solid #00ff66;
-                padding-left: 0.8em;
-            ">▸ Кредиты</h2>
-            <div style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 1em;
-            ">
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 1em;
-                    text-align: center;
-                ">
-                    <div style="font-size: 2em; margin-bottom: 0.3em;">👑</div>
-                    <div style="color: #00ff66; font-weight: bold; margin-bottom: 0.2em;">Chipi</div>
-                    <div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Сборка / Ребрендинг</div>
-                </div>
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #4fd1ff;
-                    border-radius: 0.6em;
-                    padding: 1em;
-                    text-align: center;
-                    box-shadow: 0 0 12px rgba(79, 209, 255, 0.1);
-                ">
+            <h2 style="color: #00ff66; font-family: monospace; font-size: 0.85em; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0; border-left: 3px solid #00ff66; padding-left: 0.8em;">▸ Кредиты</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em;">
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 1em; text-align: center;"><div style="font-size: 2em; margin-bottom: 0.3em;">👑</div><div style="color: #00ff66; font-weight: bold; margin-bottom: 0.2em;">Chipi</div><div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Сборка / Ребрендинг</div></div>
+                <div style="background-color: #0a0f14; border: 1px solid #4fd1ff; border-radius: 0.6em; padding: 1em; text-align: center; box-shadow: 0 0 12px rgba(79, 209, 255, 0.1);">
                     <div style="font-size: 2em; margin-bottom: 0.3em;">💻</div>
-                    <div style="margin-bottom: 0.2em;">
-                        <a href="https://github.com/Zergatul" target="_blank" style="
-                            color: #4fd1ff;
-                            font-weight: bold;
-                            text-decoration: none;
-                            border-bottom: 1px dashed #4fd1ff;
-                            transition: all 0.2s;
-                        " onmouseover="this.style.color='#00ff66';this.style.borderColor='#00ff66'" onmouseout="this.style.color='#4fd1ff';this.style.borderColor='#4fd1ff'">Zergatul</a>
-                    </div>
+                    <div style="margin-bottom: 0.2em;"><a href="https://github.com/Zergatul" target="_blank" style="color: #4fd1ff; font-weight: bold; text-decoration: none; border-bottom: 1px dashed #4fd1ff; transition: all 0.2s;" onmouseover="this.style.color='#00ff66';this.style.borderColor='#00ff66'" onmouseout="this.style.color='#4fd1ff';this.style.borderColor='#4fd1ff'">Zergatul</a></div>
                     <div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Автор оригинального CheatUtils</div>
-                    <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="
-                        display: inline-block;
-                        margin-top: 0.5em;
-                        color: #4fd1ff;
-                        font-size: 0.75em;
-                        font-family: monospace;
-                        text-decoration: none;
-                        border-bottom: 1px dashed #4fd1ff;
-                    ">github.com/Zergatul/cheatutils ↗</a>
+                    <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="display: inline-block; margin-top: 0.5em; color: #4fd1ff; font-size: 0.75em; font-family: monospace; text-decoration: none; border-bottom: 1px dashed #4fd1ff;">github.com/Zergatul/cheatutils ↗</a>
                 </div>
-
-                <div style="
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 1em;
-                    text-align: center;
-                ">
-                    <div style="font-size: 2em; margin-bottom: 0.3em;">🎨</div>
-                    <div style="color: #ffb000; font-weight: bold; margin-bottom: 0.2em;">Fabric Team</div>
-                    <div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Платформа</div>
-                </div>
+                <div style="background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 1em; text-align: center;"><div style="font-size: 2em; margin-bottom: 0.3em;">🎨</div><div style="color: #ffb000; font-weight: bold; margin-bottom: 0.2em;">Fabric Team</div><div style="color: #6f8a7f; font-size: 0.8em; font-family: monospace;">Платформа</div></div>
             </div>
+            <div style="margin-top: 1em; background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 1em 1.2em; font-size: 0.85em; color: #6f8a7f; line-height: 1.6;"><strong style="color:#00ff66;">Лицензия:</strong> ChipiCheats распространяется на условиях <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">GPL-3.0</a>, как и оригинальный CheatUtils. Исходный код доступен публично — вы можете форкнуть, изучить или собрать свою версию.</div>
+        </section>
 
-            <div style="
-                margin-top: 1em;
-                background-color: #0a0f14;
-                border: 1px solid #1b2a36;
-                border-radius: 0.6em;
-                padding: 1em 1.2em;
-                font-size: 0.85em;
-                color: #6f8a7f;
-                line-height: 1.6;
-            ">
-                <strong style="color:#00ff66;">Лицензия:</strong>
-                ChipiCheats распространяется на условиях
-                <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">GPL-3.0</a>,
-                как и оригинальный CheatUtils. Исходный код доступен публично —
-                вы можете форкнуть, изучить или собрать свою версию.
+        <section id="links" style="width: 100%;">
+            <h2 style="color: #00ff66; font-family: monospace; font-size: 0.85em; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0; border-left: 3px solid #00ff66; padding-left: 0.8em;">▸ Полезные ссылки</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8em;">
+                <a href="https://github.com/chipichipichapa19283-art/ChipiUtils" target="_blank" style="display: flex; align-items: center; gap: 0.6em; background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 0.9em 1em; color: #c8facc; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.borderColor='#00ff66';this.style.color='#00ff66'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'"><span style="font-size: 1.3em;">📦</span><span>Наш GitHub (ChipiUtils)</span></a>
+                <a href="#" style="display: flex; align-items: center; gap: 0.6em; background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 0.9em 1em; color: #c8facc; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.borderColor='#4fd1ff';this.style.color='#4fd1ff'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'"><span style="font-size: 1.3em;">📖</span><span>Документация</span></a>
+                <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/issues" target="_blank" style="display: flex; align-items: center; gap: 0.6em; background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 0.9em 1em; color: #c8facc; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.borderColor='#ff3b3b';this.style.color='#ff3b3b'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'"><span style="font-size: 1.3em;">🐛</span><span>Сообщить о баге</span></a>
+                <a href="https://www.youtube.com/playlist?list=PLG9SPA0O8HLSyHpxp-Y66ktVIAjQwWWk_" target="_blank" style="display: flex; align-items: center; gap: 0.6em; background-color: #0a0f14; border: 1px solid #1b2a36; border-radius: 0.6em; padding: 0.9em 1em; color: #c8facc; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.borderColor='#ffb000';this.style.color='#ffb000'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'"><span style="font-size: 1.3em;">🎥</span><span>YouTube гайды</span></a>
             </div>
         </section>
 
-        <!-- ССЫЛКИ -->
-        <section id="links" style="width: 100%;">
-            <h2 style="
-                color: #00ff66;
-                font-family: monospace;
-                font-size: 0.85em;
-                letter-spacing: 0.2em;
-                text-transform: uppercase;
-                margin: 0 0 1em 0;
-                border-left: 3px solid #00ff66;
-                padding-left: 0.8em;
-            ">▸ Полезные ссылки</h2>
-            <div style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 0.8em;
-            ">
-                <a href="https://github.com/chipichipichapa19283-art/ChipiUtils" target="_blank" style="
-                    display: flex;
-                    align-items: center;
-                    gap: 0.6em;
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 0.9em 1em;
-                    color: #c8facc;
-                    text-decoration: none;
-                    transition: all 0.2s;
-                " onmouseover="this.style.borderColor='#00ff66';this.style.color='#00ff66'" onmouseout="this.style.borderColor='#1b2a36';this.style.color='#c8facc'">
-                    <span style="font-size: 1.3em;">📦</span>
-                    <span>Наш GitHub (ChipiUtils)</span>
-                </a>
-                <a href="#" style="
-                    display: flex;
-                    align-items: center;
-                    gap: 0.6em;
-                    background-color: #0a0f14;
-                    border: 1px solid #1b2a36;
-                    border-radius: 0.6em;
-                    padding: 0.9em 1em;
-                    color: #c8facc;
-                    text-decoration: none;
-                    transition: all 0.2s;
-                " onmouseover="this.style.borderColor='#4fd1ff';this.style.color='#4fd1ff'" onmouseout="this.style.borderColor='#1b2a36';this.style
+        <footer style="text-align: center; padding: 2em 0 1em; border-top: 1px solid #1b2a36; color: #4a5f57; font-size: 0.8em; margin-top: 1em;">
+            <p style="margin: 0 0 0.5em 0;">Сделано с <span style="color: #ff3b3b;">♥</span> для сообщества Chipi &bull; 2026</p>
+            <p style="margin: 0; font-family: monospace; font-size: 0.9em;">Based on <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="color:#4fd1ff; text-decoration:none; border-bottom:1px dashed #4fd1ff;">CheatUtils</a> by Zergatul &bull; GPL-3.0</p>
+        </footer>
+    </div>
+</body>
+</html>
