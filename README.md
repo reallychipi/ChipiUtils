@@ -9,8 +9,8 @@
 [![Java](https://img.shields.io/badge/Java-21-ffb000?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net)
 [![License](https://img.shields.io/badge/License-GPL--3.0-ff3b3b?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0.html)
 
+[🌐 Наш сайт](https://reallychipi.github.io/ChipiUtils/) &bull; 
 [⬇ Скачать](https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar) &bull; 
-[📖 Документация](https://github.com/Zergatul/cheatutils) &bull; 
 [🐛 Сообщить о баге](https://github.com/chipichipichapa19283-art/ChipiUtils/issues)
 
 </div>
@@ -20,6 +20,8 @@
 ## 📌 О проекте
 
 **ChipiCheats** — это кастомная сборка, созданная на базе открытого исходного кода [CheatUtils](https://github.com/Zergatul/cheatutils) от [Zergatul](https://github.com/Zergatul).
+
+Посети наш **[официальный сайт](https://reallychipi.github.io/ChipiUtils/)**, чтобы узнать больше о возможностях мода, посмотреть скриншоты и скачать последнюю версию.
 
 Мод включает в себя:
 
@@ -49,6 +51,7 @@
 2. Скачай [Fabric API](https://modrinth.com/mod/fabric-api) и положи в папку `mods`.
 3. Скачай **ChipiCheats**:
    - [⬇ Прямая ссылка (.jar)](https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar)
+   - Или посети [наш сайт](https://reallychipi.github.io/ChipiUtils/) и нажми кнопку «Скачать».
 4. Положи `.jar` файл в папку `.minecraft/mods`.
 5. Запусти игру через профиль **Fabric**.
 
@@ -114,5 +117,7 @@
 <div align="center">
 
 **Сделано с ❤️ для сообщества Chipi &bull; 2026**
+
+[🌐 Посетить сайт](https://reallychipi.github.io/ChipiUtils/)
 
 </div>
