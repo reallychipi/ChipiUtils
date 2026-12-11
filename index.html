@@ -25,7 +25,7 @@
             --nav-bg: rgba(10, 15, 20, 0.92);
             --bg-grad-1: rgba(0, 255, 102, 0.12);
             --bg-grad-2: rgba(79, 209, 255, 0.08);
-            --particle-opacity: 0.6;
+            --particle-opacity: 0.5;
         }
 
         /* ========== СВЕТЛАЯ ТЕМА ========== */
@@ -39,7 +39,7 @@
             --text: #102a43;
             --text-dim: #486581;
             --text-mute: #829ab1;
-            --neon: #007a33; /* Темно-зелёный для контраста */
+            --neon: #007a33;
             --neon-soft: rgba(0, 122, 51, 0.15);
             --blue: #0056b3;
             --amber: #b36b00;
@@ -47,7 +47,7 @@
             --nav-bg: rgba(255, 255, 255, 0.92);
             --bg-grad-1: rgba(0, 122, 51, 0.05);
             --bg-grad-2: rgba(0, 86, 179, 0.05);
-            --particle-opacity: 0.2;
+            --particle-opacity: 0.15;
         }
 
         /* ========== БАЗА ========== */
@@ -83,7 +83,7 @@
             z-index: 1;
         }
 
-        /* ========== СТИЛИ ЭЛЕМЕНТОВ (уже без инлайн) ========== */
+        /* ========== СТИЛИ ЭЛЕМЕНТОВ ========== */
         .nav-container {
             max-width: 1100px;
             margin: 0 auto;
@@ -143,7 +143,7 @@
         .btn-download {
             display: inline-block;
             background-color: var(--neon);
-            color: var(--bg); /* В тёмной теме текст чёрный, в светлой белый (если цвет фона темный) */
+            color: var(--bg);
             text-decoration: none;
             font-size: 0.9em;
             font-weight: bold;
@@ -154,7 +154,7 @@
             transition: all 0.2s;
             cursor: pointer;
         }
-        body.light-theme .btn-download { color: #ffffff; } /* В светлой теме текст на кнопке белый */
+        body.light-theme .btn-download { color: #ffffff; }
         
         .theme-toggle {
             background-color: transparent;
@@ -172,7 +172,6 @@
             color: var(--bg);
         }
 
-        /* Основной контейнер */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -199,9 +198,7 @@
             75% { text-shadow: -2px 2px #ff3b3b, 2px -2px #4fd1ff; }
             100% { text-shadow: 0 0 6px rgba(0, 255, 102, 0.5); }
         }
-        .glitch-hover:hover {
-            animation: glitch 0.3s linear;
-        }
+        .glitch-hover:hover { animation: glitch 0.3s linear; }
 
         /* ========== АККОРДЕОН ========== */
         details {
@@ -233,10 +230,7 @@
             font-size: 1.2em;
             transition: transform 0.2s;
         }
-        details[open] summary::after {
-            content: "−";
-            color: var(--neon);
-        }
+        details[open] summary::after { content: "−"; color: var(--neon); }
         details p {
             color: var(--text);
             font-family: monospace;
@@ -298,7 +292,6 @@
             100% { width: 100%; }
         }
 
-        /* ========== СЕКЦИИ ========== */
         .section-title {
             color: var(--neon);
             font-family: monospace;
@@ -500,7 +493,7 @@
     <!-- КНОПКА НАВЕРХ -->
     <button class="scroll-top" id="scrollTop" aria-label="Наверх">⬆</button>
 
-    <!-- ЗВУК (файл в репозитории) -->
+    <!-- ЗВУК -->
     <audio id="clickSound" preload="auto">
         <source src="click.mp3" type="audio/mpeg">
     </audio>
@@ -575,17 +568,30 @@
             }
         });
 
-        // ========== 6. ЖИВОЙ ФОН (ПАДАЮЩИЕ БЛОКИ) ==========
+        // ========== 6. ЖИВОЙ ФОН (НЕСКОЛЬКО ВРАЩАЮЩИХСЯ БЛОКОВ) ==========
         const canvas = document.getElementById('blockCanvas');
         const ctx = canvas.getContext('2d');
 
         let width, height;
         let blocks = [];
-        const blockSize = 48; // Размер блоков на экране
+        
+        // Массив с путями к картинкам блоков
+        const blockImagesSrc = [
+            'block1.png', // Алмаз
+            'block2.png', // Золото
+            'block3.png', // Изумруд
+            'block4.png', // Редстоун
+            'block5.png', // Лазурит
+            'block6.png'  // Уголь
+        ];
 
-        // Загружаем картинку блока
-        const blockImg = new Image();
-        blockImg.src = 'block.png'; // Файл должен лежать в корне репозитория!
+        // Загружаем все картинки
+        const loadedImages = [];
+        blockImagesSrc.forEach(src => {
+            const img = new Image();
+            img.src = src;
+            loadedImages.push(img);
+        });
 
         function resizeCanvas() {
             width = canvas.width = window.innerWidth;
@@ -595,48 +601,54 @@
 
         function initBlocks() {
             blocks = [];
-            const count = Math.floor(width / 100); // Количество блоков по ширине
+            const count = Math.floor(width / 80); 
             for (let i = 0; i < count; i++) {
                 blocks.push({
                     x: Math.random() * width,
                     y: Math.random() * -height,
-                    speed: 0.5 + Math.random() * 1.5, // Скорость падения
-                    size: blockSize * (0.8 + Math.random() * 0.4) // Разный размер
+                    speed: 0.5 + Math.random() * 1.5,
+                    size: 32 + Math.random() * 32, // Размер от 32 до 64
+                    img: loadedImages[Math.floor(Math.random() * loadedImages.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    rotationSpeed: (Math.random() - 0.5) * 0.02
                 });
             }
         }
 
         function drawBlocks() {
-            // Очищаем экран (делаем прозрачным)
             ctx.clearRect(0, 0, width, height);
 
-            // Рисуем каждый блок
             blocks.forEach(b => {
-                if (blockImg.complete && blockImg.naturalHeight !== 0) {
-                    ctx.drawImage(blockImg, b.x, b.y, b.size, b.size);
+                ctx.save();
+                const centerX = b.x + b.size / 2;
+                const centerY = b.y + b.size / 2;
+                ctx.translate(centerX, centerY);
+                ctx.rotate(b.rotation);
+
+                if (b.img.complete && b.img.naturalHeight !== 0) {
+                    ctx.drawImage(b.img, -b.size / 2, -b.size / 2, b.size, b.size);
                 } else {
-                    // Если картинка не загрузилась, рисуем зелёный квадрат (заглушка)
-                    ctx.fillStyle = 'rgba(0, 255, 102, 0.5)';
-                    ctx.fillRect(b.x, b.y, b.size, b.size);
+                    ctx.fillStyle = 'rgba(0, 255, 102, 0.3)';
+                    ctx.fillRect(-b.size / 2, -b.size / 2, b.size, b.size);
                 }
 
-                // Двигаем блок вниз
-                b.y += b.speed;
+                ctx.restore();
 
-                // Если блок ушёл за экран — возвращаем его наверх
+                b.y += b.speed;
+                b.rotation += b.rotationSpeed;
+
                 if (b.y > height) {
                     b.y = -b.size;
                     b.x = Math.random() * width;
+                    b.rotation = Math.random() * Math.PI * 2;
                 }
             });
 
             requestAnimationFrame(drawBlocks);
         }
 
-        // Запуск
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
-        blockImg.onload = () => { /* Картинка загружена, можно рисовать */ };
         drawBlocks();
     </script>
 </body>
