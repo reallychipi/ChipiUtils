@@ -6,14 +6,12 @@
     <title>ChipiCheats — Minecraft Utility Mod</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <style>
-        /* ========== ПЕРЕМЕННЫЕ ТЕМ ========== */
         :root {
             --bg: #05070a;
             --bg-2: #0a0f14;
             --panel: #0d141b;
             --panel-2: #111a22;
             --border: #1b2a36;
-            --border-hi: #2a4252;
             --text: #c8facc;
             --text-dim: #6f8a7f;
             --text-mute: #4a5f57;
@@ -23,19 +21,14 @@
             --amber: #ffb000;
             --red: #ff3b3b;
             --nav-bg: rgba(10, 15, 20, 0.92);
-            --bg-grad-1: rgba(0, 255, 102, 0.12);
-            --bg-grad-2: rgba(79, 209, 255, 0.08);
-            --particle-opacity: 0.4;
+            --particle-opacity: 0.6;
         }
-
-        /* ========== СВЕТЛАЯ ТЕМА ========== */
         body.light-theme {
             --bg: #f0f2f5;
             --bg-2: #ffffff;
             --panel: #ffffff;
             --panel-2: #e4e7eb;
             --border: #cbd2d9;
-            --border-hi: #9aa5b1;
             --text: #102a43;
             --text-dim: #486581;
             --text-mute: #829ab1;
@@ -45,151 +38,74 @@
             --amber: #b36b00;
             --red: #b30000;
             --nav-bg: rgba(255, 255, 255, 0.92);
-            --bg-grad-1: rgba(0, 122, 51, 0.05);
-            --bg-grad-2: rgba(0, 86, 179, 0.05);
-            --particle-opacity: 0.15;
+            --particle-opacity: 0.3;
         }
-
-        /* ========== БАЗА ========== */
         html { scroll-behavior: smooth; }
         html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-color: var(--bg);
-            color: var(--text);
+            margin: 0; padding: 0; width: 100%; min-height: 100vh;
+            overflow-x: hidden; background-color: var(--bg); color: var(--text);
             font-family: 'Comic Sans MS', 'Comic Sans', cursive;
             transition: background-color 0.4s, color 0.4s;
         }
         * { box-sizing: border-box; }
-
-        /* ========== КАНВАС С БЛОКАМИ ========== */
-        #blockCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: var(--particle-opacity);
-            transition: opacity 0.4s;
+        #bg-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            opacity: var(--particle-opacity); transition: opacity 0.4s;
         }
-
-        nav, .main-content, footer, .scroll-top, header {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ========== СТИЛИ ЭЛЕМЕНТОВ ========== */
+        nav, .main-content, footer, .scroll-top, header { position: relative; z-index: 1; }
         .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1.5em;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-            gap: 1em;
+            max-width: 1100px; margin: 0 auto; padding: 0 1.5em;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px; gap: 1em;
         }
         nav {
-            background-color: var(--nav-bg);
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background-color: var(--nav-bg); border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 100;
             box-shadow: 0 1px 0 var(--neon-soft), 0 4px 24px rgba(0, 0, 0, 0.2);
             transition: background-color 0.4s;
         }
         .logo {
             font-family: 'New Amsterdam', 'Comic Sans MS', cursive;
-            font-size: 1.4em;
-            color: var(--neon);
-            text-decoration: none;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
+            font-size: 1.4em; color: var(--neon); text-decoration: none;
+            letter-spacing: 0.05em; white-space: nowrap;
             text-shadow: 0 0 6px var(--neon-soft);
         }
         .nav-menu {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 0.3em;
-            margin: 0;
-            padding: 0;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+            list-style: none; display: flex; align-items: center; gap: 0.3em;
+            margin: 0; padding: 0; flex-wrap: wrap; justify-content: flex-end;
         }
         .nav-link {
-            display: inline-block;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.95em;
-            padding: 0.5em 0.9em;
-            border-radius: 0.4em;
-            border: 1px solid transparent;
-            transition: all 0.2s;
-            cursor: pointer;
+            display: inline-block; color: var(--text); text-decoration: none;
+            font-size: 0.95em; padding: 0.5em 0.9em; border-radius: 0.4em;
+            border: 1px solid transparent; transition: all 0.2s; cursor: pointer;
         }
         .nav-link:hover {
-            color: var(--neon);
-            border-color: var(--border);
-            background-color: var(--panel-2);
+            color: var(--neon); border-color: var(--border); background-color: var(--panel-2);
         }
         .btn-download {
-            display: inline-block;
-            background-color: var(--neon);
-            color: var(--bg);
-            text-decoration: none;
-            font-size: 0.9em;
-            font-weight: bold;
-            padding: 0.5em 1em;
-            border-radius: 0.4em;
-            margin-left: 0.4em;
-            box-shadow: 0 0 12px var(--neon-soft);
-            transition: all 0.2s;
-            cursor: pointer;
+            display: inline-block; background-color: var(--neon); color: var(--bg);
+            text-decoration: none; font-size: 0.9em; font-weight: bold;
+            padding: 0.5em 1em; border-radius: 0.4em; margin-left: 0.4em;
+            box-shadow: 0 0 12px var(--neon-soft); transition: all 0.2s; cursor: pointer;
         }
         body.light-theme .btn-download { color: #ffffff; }
-        
         .theme-toggle {
-            background-color: transparent;
-            border: 2px solid var(--neon);
-            color: var(--neon);
-            border-radius: 0.5em;
-            padding: 0.4em 0.8em;
-            font-size: 1.2em;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-left: 0.5em;
+            background-color: transparent; border: 2px solid var(--neon);
+            color: var(--neon); border-radius: 0.5em; padding: 0.4em 0.8em;
+            font-size: 1.2em; cursor: pointer; transition: all 0.2s; margin-left: 0.5em;
         }
-        .theme-toggle:hover {
-            background-color: var(--neon);
-            color: var(--bg);
-        }
-
+        .theme-toggle:hover { background-color: var(--neon); color: var(--bg); }
         .main-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2.5em 1.5em;
-            display: flex;
-            flex-direction: column;
-            gap: 2em;
+            max-width: 900px; margin: 0 auto; padding: 2.5em 1.5em;
+            display: flex; flex-direction: column; gap: 2em;
         }
-
-        /* ========== АНИМАЦИИ ========== */
         .reveal {
-            opacity: 0;
-            transform: translateY(30px);
+            opacity: 0; transform: translateY(30px);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
         @keyframes glitch {
             0% { text-shadow: 2px 0 #ff3b3b, -2px 0 #4fd1ff; }
             25% { text-shadow: -2px 0 #ff3b3b, 2px 0 #4fd1ff; }
@@ -198,125 +114,58 @@
             100% { text-shadow: 0 0 6px rgba(0, 255, 102, 0.5); }
         }
         .glitch-hover:hover { animation: glitch 0.3s linear; }
-
-        /* ========== АККОРДЕОН ========== */
         details {
-            background-color: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 0.6em;
-            padding: 1em 1.2em;
-            margin-bottom: 0.6em;
+            background-color: var(--panel); border: 1px solid var(--border);
+            border-radius: 0.6em; padding: 1em 1.2em; margin-bottom: 0.6em;
             transition: all 0.2s;
         }
-        details[open] {
-            border-color: var(--neon);
-            box-shadow: 0 0 16px var(--neon-soft);
-        }
+        details[open] { border-color: var(--neon); box-shadow: 0 0 16px var(--neon-soft); }
         details summary {
-            cursor: pointer;
-            color: var(--neon);
-            font-family: monospace;
-            font-size: 0.95em;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            cursor: pointer; color: var(--neon); font-family: monospace;
+            font-size: 0.95em; list-style: none; display: flex;
+            justify-content: space-between; align-items: center;
         }
         details summary::-webkit-details-marker { display: none; }
         details summary::after {
-            content: "＋";
-            color: var(--text-dim);
-            font-size: 1.2em;
-            transition: transform 0.2s;
+            content: "＋"; color: var(--text-dim); font-size: 1.2em; transition: transform 0.2s;
         }
         details[open] summary::after { content: "−"; color: var(--neon); }
         details p {
-            color: var(--text);
-            font-family: monospace;
-            font-size: 0.9em;
-            line-height: 1.6;
-            margin: 0.8em 0 0 0;
+            color: var(--text); font-family: monospace; font-size: 0.9em;
+            line-height: 1.6; margin: 0.8em 0 0 0;
         }
-
-        /* ========== КНОПКА НАВЕРХ ========== */
         .scroll-top {
-            position: fixed;
-            bottom: 2em;
-            right: 2em;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: var(--panel-2);
-            border: 2px solid var(--neon);
-            color: var(--neon);
-            font-size: 1.2em;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            z-index: 999;
-            box-shadow: 0 0 12px var(--neon-soft);
+            position: fixed; bottom: 2em; right: 2em; width: 48px; height: 48px;
+            border-radius: 50%; background-color: var(--panel-2);
+            border: 2px solid var(--neon); color: var(--neon); font-size: 1.2em;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transform: translateY(20px);
+            transition: all 0.3s ease; z-index: 999; box-shadow: 0 0 12px var(--neon-soft);
         }
-        .scroll-top.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        .scroll-top:hover {
-            background-color: var(--neon);
-            color: var(--bg);
-            box-shadow: 0 0 24px var(--neon-soft);
-        }
-
-        /* ========== ИНДИКАТОР ЗАГРУЗКИ ========== */
-        .download-btn.loading {
-            pointer-events: none;
-            opacity: 0.7;
-        }
+        .scroll-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top:hover { background-color: var(--neon); color: var(--bg); }
+        .download-btn.loading { pointer-events: none; opacity: 0.7; }
         .download-btn.loading::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 3px;
-            background-color: var(--bg);
-            animation: loadingBar 1.5s linear infinite;
+            content: ""; position: absolute; bottom: 0; left: 0; height: 3px;
+            background-color: var(--bg); animation: loadingBar 1.5s linear infinite;
         }
-        @keyframes loadingBar {
-            0% { width: 0; }
-            100% { width: 100%; }
-        }
-
+        @keyframes loadingBar { 0% { width: 0; } 100% { width: 100%; } }
         .section-title {
-            color: var(--neon);
-            font-family: monospace;
-            font-size: 0.85em;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin: 0 0 1em 0;
-            border-left: 3px solid var(--neon);
-            padding-left: 0.8em;
+            color: var(--neon); font-family: monospace; font-size: 0.85em;
+            letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1em 0;
+            border-left: 3px solid var(--neon); padding-left: 0.8em;
         }
         .card {
-            background-color: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 0.6em;
-            padding: 1em;
+            background-color: var(--panel); border: 1px solid var(--border);
+            border-radius: 0.6em; padding: 1em;
         }
         a { color: var(--blue); }
-
     </style>
 </head>
 <body>
 
-    <!-- КАНВАС С БЛОКАМИ -->
-    <canvas id="blockCanvas"></canvas>
+    <canvas id="bg-canvas"></canvas>
 
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <nav>
         <div class="nav-container">
             <a href="#" class="logo glitch-hover">
@@ -324,7 +173,6 @@
                 Chipi<span style="color:var(--blue);">Cheats</span>
                 <span style="color:var(--text-mute);">]</span>
             </a>
-
             <ul class="nav-menu">
                 <li><a href="#" class="nav-link">Главная</a></li>
                 <li><a href="#modules" class="nav-link">Модули</a></li>
@@ -338,10 +186,7 @@
         </div>
     </nav>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ -->
     <div class="main-content">
-
-        <!-- ГЕРОЙ -->
         <header class="reveal" style="text-align: center; padding: 1em 0;">
             <h1 style="font-family: 'New Amsterdam', 'Comic Sans MS', cursive; font-size: clamp(2.5em, 7vw, 4em); margin: 0; color: var(--neon); text-shadow: 0 0 8px var(--neon-soft), 0 0 24px var(--neon-soft); line-height: 1.1;">ChipiCheats</h1>
             <p style="color: var(--text-dim); font-family: monospace; font-size: 0.9em; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.8em;">Minecraft Utility Mod &bull; v3.15.9</p>
@@ -350,7 +195,6 @@
             </p>
         </header>
 
-        <!-- КНОПКИ -->
         <div class="reveal" style="display: flex; gap: 1em; justify-content: center; flex-wrap: wrap;">
             <a href="https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" target="_blank" id="downloadBtn" class="download-btn sound-click" style="display: inline-flex; flex-direction: column; align-items: center; background-color: transparent; border: 2px solid var(--neon); color: var(--neon); border-radius: 0.6em; padding: 0.8em 2.2em; font-size: 1.2em; font-weight: bold; text-decoration: none; box-shadow: 0 0 12px var(--neon-soft); transition: all 0.25s;">
                 ⬇ Скачать
@@ -361,7 +205,6 @@
             </a>
         </div>
 
-        <!-- ИНСТРУКЦИЯ -->
         <section class="reveal" style="background-color: var(--neon-soft); border: 1px dashed var(--neon); border-radius: 0.8em; padding: 1.5em; text-align: center;">
             <h2 style="color: var(--neon); font-family: monospace; font-size: 0.9em; letter-spacing: 0.15em; text-transform: uppercase; margin: 0 0 0.8em 0;">▸ Как открыть меню читов</h2>
             <p style="color: var(--text); font-size: 0.95em; margin: 0 0 1em 0;">После установки мода и захода в мир, открой браузер и перейди по адресу:</p>
@@ -369,7 +212,6 @@
             <p style="color: var(--text-dim); font-size: 0.85em; margin: 0;">Если страница не открывается — убедись, что игра запущена.</p>
         </section>
 
-        <!-- СКРИНШОТЫ -->
         <section id="screenshots" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ Скриншоты</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1em;">
@@ -380,7 +222,6 @@
             </div>
         </section>
 
-        <!-- МОДУЛИ -->
         <section id="modules" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ Все модули</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1em;">
@@ -392,7 +233,6 @@
             </div>
         </section>
 
-        <!-- ТРЕБОВАНИЯ -->
         <section class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ Требования</h2>
             <div style="display: flex; gap: 0.6em; flex-wrap: wrap;">
@@ -402,7 +242,6 @@
             </div>
         </section>
 
-        <!-- ВЕРСИИ -->
         <section id="versions" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ История версий</h2>
             <div style="display: flex; flex-direction: column; gap: 0.8em;">
@@ -428,7 +267,6 @@
             </div>
         </section>
 
-        <!-- FAQ -->
         <section id="faq" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ FAQ</h2>
             <details><summary>Мод не запускается. Что делать?</summary><p>Проверь Java 21 и Fabric Loader 0.20.1+. Убедись, что файл лежит в папке <code>.minecraft/mods</code>.</p></details>
@@ -436,7 +274,6 @@
             <details><summary>Меня забанят на сервере?</summary><p>На публичных серверах использование читов запрещено. Играй в одиночке или на приватных серверах.</p></details>
         </section>
 
-        <!-- QR + КОПИРОВАТЬ -->
         <section class="reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
             <div class="card" style="text-align:center;">
                 <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/chipichipichapa19283-art/ChipiUtils/releases/download/version/chipicheats-fabric-1.21.11-3.15.9.jar" alt="QR" style="display:block; width:120px; height:120px; margin:0 auto; image-rendering:pixelated;">
@@ -448,7 +285,6 @@
             </div>
         </section>
 
-        <!-- КРЕДИТЫ -->
         <section id="credits" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ Кредиты</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em;">
@@ -470,7 +306,6 @@
             </div>
         </section>
 
-        <!-- ССЫЛКИ -->
         <section id="links" class="reveal" style="width: 100%;">
             <h2 class="section-title">▸ Ссылки</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8em;">
@@ -481,24 +316,29 @@
             </div>
         </section>
 
-        <!-- ПОДВАЛ -->
         <footer class="reveal" style="text-align:center; padding:2em 0 1em; border-top:1px solid var(--border); color:var(--text-mute); font-size:0.8em; margin-top:1em;">
             <p style="margin:0 0 0.5em 0;">Сделано с <span style="color:var(--red)">♥</span> для сообщества Chipi &bull; 2026</p>
             <p style="margin:0; font-family:monospace; font-size:0.9em;">Based on <a href="https://github.com/Zergatul/cheatutils" target="_blank" style="color:var(--blue); text-decoration:none;">CheatUtils</a> by Zergatul &bull; GPL-3.0</p>
         </footer>
-
     </div>
 
-    <!-- КНОПКА НАВЕРХ -->
     <button class="scroll-top" id="scrollTop" aria-label="Наверх">⬆</button>
 
-    <!-- ЗВУК -->
     <audio id="clickSound" preload="auto">
         <source src="click.mp3" type="audio/mpeg">
     </audio>
 
+    <!-- Three.js с резервным CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-        // ========== 1. КНОПКА НАВЕРХ ==========
+        // Проверка, что Three.js загрузился
+        if (typeof THREE === 'undefined') {
+            document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
+        }
+    </script>
+
+    <script>
+        // ========== Кнопка наверх ==========
         const scrollTopBtn = document.getElementById('scrollTop');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 400) scrollTopBtn.classList.add('show');
@@ -508,7 +348,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // ========== 2. АНИМАЦИИ ==========
+        // ========== Анимации ==========
         const revealElements = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -520,7 +360,7 @@
         }, { threshold: 0.1 });
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // ========== 3. ЗАГРУЗКА ==========
+        // ========== Загрузка ==========
         const downloadBtn = document.getElementById('downloadBtn');
         if (downloadBtn) {
             downloadBtn.addEventListener('click', () => {
@@ -537,7 +377,7 @@
             });
         }
 
-        // ========== 4. ЗВУК ==========
+        // ========== Звук ==========
         const clickSound = document.getElementById('clickSound');
         if (clickSound) clickSound.volume = 0.4;
         document.querySelectorAll('.sound-click, .nav-link, .theme-toggle').forEach(el => {
@@ -549,7 +389,7 @@
             });
         });
 
-        // ========== 5. ТЕМА ==========
+        // ========== Тема ==========
         const themeToggle = document.getElementById('themeToggle');
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
@@ -567,117 +407,95 @@
             }
         });
 
-        // ========== 6. ЖИВОЙ ФОН (3D ВРАЩАЮЩИЕСЯ БЛОКИ) ==========
-        const canvas = document.getElementById('blockCanvas');
-        const ctx = canvas.getContext('2d');
+        // ========== 3D ФОН ==========
+        if (typeof THREE !== 'undefined') {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 25;
 
-        let width, height;
-        let blocks = [];
-        
-        const blockImagesSrc = ['block1.png', 'block2.png', 'block3.png', 'block4.png', 'block5.png', 'block6.png'];
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-        const loadedImages = [];
-        blockImagesSrc.forEach(src => {
-            const img = new Image();
-            img.src = src;
-            loadedImages.push(img);
-        });
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            directionalLight.position.set(5, 10, 7.5);
+            scene.add(directionalLight);
 
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initBlocks();
-        }
+            const blockTextures = ['block1.png', 'block2.png', 'block3.png', 'block4.png', 'block5.png', 'block6.png'];
+            const fallbackColors = [0x00ff66, 0xffb000, 0x4fd1ff, 0xff3b3b, 0xffd700, 0x9932cc];
 
-        function initBlocks() {
-            blocks = [];
-            const count = Math.floor(width / 100); 
-            for (let i = 0; i < count; i++) {
-                blocks.push({
-                    x: Math.random() * width,
-                    y: Math.random() * -height,
-                    speed: 0.3 + Math.random() * 0.8, // Медленнее падают
-                    size: 40 + Math.random() * 30, // Размер от 40 до 70
-                    img: loadedImages[Math.floor(Math.random() * loadedImages.length)],
-                    rotation: Math.random() * Math.PI * 2,
-                    rotationSpeed: (Math.random() - 0.5) * 0.015
+            const cubes = [];
+            const textureLoader = new THREE.TextureLoader();
+            const geometry = new THREE.BoxGeometry(2.5, 2.5, 2.5);
+
+            for (let i = 0; i < 18; i++) {
+                const texIndex = i % blockTextures.length;
+                const color = fallbackColors[texIndex];
+
+                // Сначала создаём материал с запасным цветом
+                const material = new THREE.MeshStandardMaterial({ color: color });
+
+                // Пробуем загрузить текстуру
+                textureLoader.load(
+                    blockTextures[texIndex],
+                    (texture) => {
+                        // Успех — заменяем материал на текстурированный
+                        texture.magFilter = THREE.NearestFilter;
+                        texture.minFilter = THREE.NearestFilter;
+                        material.map = texture;
+                        material.color.set(0xffffff);
+                        material.needsUpdate = true;
+                    },
+                    undefined,
+                    (err) => {
+                        console.warn(`Не удалось загрузить ${blockTextures[texIndex]}, используется цвет-заглушка`);
+                    }
+                );
+
+                const cube = new THREE.Mesh(geometry, material);
+
+                cube.position.x = (Math.random() - 0.5) * 50;
+                cube.position.y = (Math.random() - 0.5) * 50;
+                cube.position.z = (Math.random() - 0.5) * 20;
+
+                cube.userData = {
+                    rotX: (Math.random() - 0.5) * 0.03,
+                    rotY: (Math.random() - 0.5) * 0.03,
+                    fall: 0.02 + Math.random() * 0.04
+                };
+
+                scene.add(cube);
+                cubes.push(cube);
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                cubes.forEach(cube => {
+                    cube.rotation.x += cube.userData.rotX;
+                    cube.rotation.y += cube.userData.rotY;
+                    cube.position.y -= cube.userData.fall;
+                    if (cube.position.y < -25) {
+                        cube.position.y = 25;
+                        cube.position.x = (Math.random() - 0.5) * 50;
+                        cube.position.z = (Math.random() - 0.5) * 20;
+                    }
                 });
-            }
-        }
-
-        // ФУНКЦИЯ РИСОВАНИЯ 3D-КУБА
-        function draw3DBlock(img, x, y, size, rotation) {
-            if (!img.complete || img.naturalHeight === 0) {
-                ctx.fillStyle = 'rgba(0, 255, 102, 0.3)';
-                ctx.fillRect(x - size/2, y - size/2, size, size);
-                return;
+                renderer.render(scene, camera);
             }
 
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(rotation); // Вращаем весь куб (наклон)
-
-            const half = size / 2;
-            const depth = size * 0.25; // Глубина 3D
-
-            // 1. ВЕРХНЯЯ ГРАНЬ (светлая)
-            ctx.save();
-            ctx.scale(1, 0.5);
-            ctx.drawImage(img, -half, -half * 1.1, size, size);
-            // Затемняем/осветляем верхнюю грань
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.globalCompositeOperation = 'source-atop';
-            ctx.fillRect(-half, -half * 1.1, size, size);
-            ctx.restore();
-
-            // 2. ПЕРЕДНЯЯ ГРАНЬ (обычная)
-            ctx.drawImage(img, -half, -half, size, size);
-
-            // 3. БОКОВАЯ ГРАНЬ (темная)
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(half, -half);
-            ctx.lineTo(half + depth, -half + depth/2);
-            ctx.lineTo(half + depth, half + depth/2);
-            ctx.lineTo(half, half);
-            ctx.closePath();
-            ctx.clip();
-            
-            // Рисуем текстуру с искажением для боковой грани
-            ctx.setTransform(1, 0.2, 0, 1, 0, 0); // Наклоняем для эффекта
-            ctx.drawImage(img, half - size + depth, -half + depth/2, size, size);
-            
-            // Затемняем боковую грань
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
-            ctx.fillRect(half, -half, depth, size);
-            ctx.restore();
-
-            ctx.restore();
-        }
-
-        function drawBlocks() {
-            ctx.clearRect(0, 0, width, height);
-
-            blocks.forEach(b => {
-                draw3DBlock(b.img, b.x, b.y, b.size, b.rotation);
-                
-                b.y += b.speed;
-                b.rotation += b.rotationSpeed;
-
-                if (b.y > height + b.size) {
-                    b.y = -b.size * 2;
-                    b.x = Math.random() * width;
-                    b.rotation = Math.random() * Math.PI * 2;
-                }
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
             });
 
-            requestAnimationFrame(drawBlocks);
+            animate();
+        } else {
+            console.error('Three.js не загрузился. Проверь интернет.');
         }
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-        drawBlocks();
     </script>
 </body>
 </html>
